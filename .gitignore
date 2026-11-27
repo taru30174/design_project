@@ -1,0 +1,21 @@
+# Large research datasets
+datasets/ds1/Dataset_cheating/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environments
+venv/
+.venv/
+
+# IDE files
+.vscode/
+
+# Environment variables
+.env
+
+# Model files
+*.pt
+*.pth
+*.h5

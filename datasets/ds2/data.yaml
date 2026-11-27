@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 8
+names: ['earphone', 'hand_gestures', 'head_rotation', 'mobile_phone', 'normal', 'paper_passing', 'peeking', 'smartwatch']
+
+roboflow:
+  workspace: kushal-eqerd
+  project: cheating-detection-qc4rk-pjvyo
+  version: 7
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/kushal-eqerd/cheating-detection-qc4rk-pjvyo/dataset/7

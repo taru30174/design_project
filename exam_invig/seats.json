@@ -1,0 +1,32 @@
+[
+  {
+    "seat_id": "S1",
+    "cx": 160,
+    "cy": 180,
+    "w": 70,
+    "h": 90,
+    "row": 0,
+    "col": 0,
+    "permitted": false
+  },
+  {
+    "seat_id": "S2",
+    "cx": 320,
+    "cy": 180,
+    "w": 70,
+    "h": 90,
+    "row": 0,
+    "col": 1,
+    "permitted": false
+  },
+  {
+    "seat_id": "S3",
+    "cx": 480,
+    "cy": 180,
+    "w": 70,
+    "h": 90,
+    "row": 0,
+    "col": 2,
+    "permitted": false
+  }
+]

@@ -1,0 +1,83 @@
+# rules.yaml – Classroom Offline Invigilation Rules Configuration
+#
+# Rule Weights & Levels:
+# Info: Score < 5
+# Watch: Score >= 5
+# Alert: Score >= 8 AND (at least 2 distinct events OR one event with weight >= 4)
+#
+# Cooldown: 10s per rule per seat once triggered
+# Score decay: Half-life 120s
+
+calibration:
+  duration_seconds: 90.0
+  default_yaw_deg: 35.0
+  default_pitch_deg: 30.0
+  std_multiplier: 3.0
+
+scorer:
+  decay_half_life: 120.0
+  cooldown_seconds: 10.0
+  thresholds:
+    watch: 5.0
+    alert: 8.0
+
+rules:
+  # R1: Head turned away: |yaw| > threshold for >= 3 s
+  r1_head_turned:
+    enabled: true
+    weight: 1
+    duration_threshold_s: 3.0
+    default_yaw_threshold_deg: 35.0
+
+  # R2: Neighbour glance: turned towards adjacent seat for >= 2 s, 3 times in 5 min
+  r2_neighbour_glance:
+    enabled: true
+    weight: 3
+    glance_duration_s: 2.0
+    window_seconds: 300.0
+    count_threshold: 3
+
+  # R3: Hidden hands: wrists below desk line + head down >= 5 s
+  r3_hidden_hands:
+    enabled: true
+    weight: 2
+    duration_threshold_s: 5.0
+    pitch_down_threshold_deg: 15.0
+
+  # R4: Phone detected: confidence >= 0.5 in 3 of 5 consecutive frames/segments
+  r4_phone:
+    enabled: true
+    weight: 5
+    confidence_threshold: 0.50
+    confirm_count: 3
+    window_count: 5
+
+  # R5: Unauthorised book / notes / paper slip
+  r5_unauthorised_item:
+    enabled: true
+    weight: 3
+    confidence_threshold: 0.40
+    allowed_items:
+      - "water bottle"
+      - "ruler"
+      - "pencil case"
+
+  # R6: Item passing: neighbouring wrists within threshold distance >= 1 s
+  r6_item_passing:
+    enabled: true
+    weight: 4
+    duration_threshold_s: 1.0
+    wrist_dist_px: 50.0
+
+  # R7: Talking: mouth open/close oscillation >= 3 s
+  r7_talking:
+    enabled: true
+    weight: 2
+    duration_threshold_s: 3.0
+    oscillation_threshold: 2
+
+  # R8: Out of seat / face missing >= 10 s (unless marked permitted)
+  r8_out_of_seat:
+    enabled: true
+    weight: 2
+    duration_threshold_s: 10.0
